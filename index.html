@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2b1029">
+<title>Bhumii's Little Universe ♡</title>
+<style>
+:root{--ink:#fff7fb;--muted:#e9cbdc;--pink:#ff8fc5;--rose:#ff5fa2;--plum:#2b1029;--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 10%,#6c2858 0,transparent 38%),radial-gradient(ellipse at 85% 25%,#49214d 0,transparent 35%),linear-gradient(145deg,#180d25,#35132f 55%,#1c1029);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.stars,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.7;animation:twinkle 3s infinite alternate}@keyframes twinkle{to{opacity:.15;transform:scale(.55)}}
+.float-heart{position:absolute;bottom:-40px;color:#ff9ac9;opacity:.55;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1}.wrap{width:min(1050px,92%);margin:auto}.hero{min-height:92vh;display:grid;place-items:center;text-align:center;padding:72px 0 50px}.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:#ffc2df;font:600 11px Arial,sans-serif}.hero h1{font-size:clamp(3.2rem,10vw,7rem);line-height:.94;margin:22px 0 18px;font-weight:400}.script{font-style:italic;color:#ffacd1}.hero p{max-width:590px;margin:0 auto;color:var(--muted);font-size:clamp(1.05rem,2.5vw,1.25rem);line-height:1.7}.primary,.secondary{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(120deg,#ffacd1,#ff6da9);color:#42152f;font:700 14px Arial,sans-serif;box-shadow:0 10px 35px #ff5fa244;transition:.2s}.primary:hover,.secondary:hover{transform:translateY(-3px);filter:brightness(1.07)}.hero .primary{margin-top:30px}.scrollhint{margin-top:60px;color:#d9a9c5;font:11px Arial,sans-serif;letter-spacing:.2em}
+section{padding:75px 0}.section-title{text-align:center;font-size:clamp(2rem,5vw,3.5rem);font-weight:400;margin:0 0 12px}.section-sub{text-align:center;color:var(--muted);line-height:1.6;margin:0 auto 34px;max-width:600px}.glass{background:var(--card);border:1px solid var(--line);backdrop-filter:blur(16px);border-radius:24px;box-shadow:0 18px 60px #10061533}.letter{max-width:760px;margin:auto;padding:clamp(24px,5vw,48px);position:relative}.letter:before{content:'♡';position:absolute;right:26px;top:15px;color:#ffacd1;font-size:40px;opacity:.65}.letter h3{font-size:1.7rem;font-weight:400;color:#ffc0dd}.letter p{color:#f4dce9;line-height:1.9;font-size:1.08rem}.signature{font-style:italic;color:#ffacd1;font-size:1.35rem;text-align:right;margin-top:25px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.reason{padding:24px;min-height:155px}.reason .emoji{font-size:25px}.reason h3{font-size:1.2rem;font-weight:400;margin:12px 0 7px}.reason p{color:var(--muted);line-height:1.6;margin:0;font-size:.96rem}
+.quiz{max-width:680px;margin:auto;padding:28px;text-align:center}.quiz h3{font-size:1.5rem;font-weight:400}.answers{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0}.answers button,.tab{border:1px solid var(--line);background:#ffffff0d;color:#fff0f7;padding:11px 16px;border-radius:999px}.answers button:hover,.tab.active{background:#ff8fc533;border-color:#ff9ac9}.quiz-result{color:#ffc1dc;min-height:30px;line-height:1.6}
+.open-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.open-card{padding:20px 12px;text-align:center;min-height:125px;border:1px solid var(--line);border-radius:18px;background:#ffffff0b;color:var(--ink);transition:.2s}.open-card:hover{transform:translateY(-4px);background:#ff8fc51c}.open-card span{display:block;font-size:28px;margin-bottom:10px}.open-card small{color:#f2cfe1;font:12px Arial,sans-serif}
+.message-box{max-width:680px;margin:18px auto 0;padding:26px;text-align:center;display:none}.message-box.show{display:block;animation:fade .35s}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.message-box p{line-height:1.8;color:#f7deeb;font-size:1.1rem}
+.garden{text-align:center;padding:35px}.flower{display:inline-block;font-size:52px;margin:8px;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-12px) rotate(7deg)}}.garden p{color:var(--muted);line-height:1.7}.upload{display:inline-flex;align-items:center;gap:8px;border:1px dashed #ffacd1;border-radius:999px;padding:11px 16px;color:#ffd8e9;font:13px Arial,sans-serif;cursor:pointer}.upload input{display:none}.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.photos img{width:100%;height:210px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}.empty-photo{height:170px;border:1px dashed var(--line);border-radius:16px;display:grid;place-items:center;color:#d8b4c9;text-align:center;padding:10px;font:13px Arial,sans-serif}
+footer{text-align:center;padding:55px 0 70px;color:#d7aec6}.big-heart{font-size:32px;color:#ff8fc5;animation:pulse 1.5s infinite}@keyframes pulse{50%{transform:scale(1.2)}}
+.modal{position:fixed;inset:0;background:#100713d9;display:none;place-items:center;z-index:5;padding:20px}.modal.show{display:grid}.modal-inner{max-width:520px;width:100%;padding:35px;text-align:center}.modal-inner h2{font-size:2rem;font-weight:400}.modal-inner p{color:var(--muted);line-height:1.7}.close{margin-top:10px;background:transparent;color:#ffd0e5;border:1px solid var(--line);padding:10px 18px;border-radius:999px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.open-grid{grid-template-columns:1fr 1fr}.photos{grid-template-columns:1fr 1fr}.photos img{height:150px}.hero{min-height:85vh}}@media(max-width:430px){.grid{grid-template-columns:1fr}.open-grid{gap:8px}.open-card{min-height:112px}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div><div class="hearts" id="hearts"></div>
+<main>
+<header class="hero wrap">
+  <div>
+    <div class="eyebrow">A little universe, made for one person</div>
+    <h1>Hey, <span class="script">Bhumii</span><br>♡</h1>
+    <p>Out of all the people in this enormous universe, somehow my favourite person is you. So… I made you a tiny corner of the internet.</p>
+    <button class="primary" onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">Open your little surprise ✨</button>
+    <div class="scrollhint">SCROLL DOWN · THERE'S MORE</div>
+  </div>
+</header>
+
+<section class="wrap" id="letter">
+  <h2 class="section-title">A letter for <span class="script">you</span></h2>
+  <p class="section-sub">No occasion needed. You deserve to feel special on ordinary days too.</p>
+  <article class="glass letter">
+    <h3>Dear Bhumii,</h3>
+    <p>I don't always know how to put everything I feel into words, but I wanted to make something that says a little of it for me.</p>
+    <p>You make ordinary moments feel a little more magical. Your smile can turn a rough day around, and even the smallest conversations with you can become my favourite memories.</p>
+    <p>This little website isn't perfect, but it was made with a lot of thought and a very simple intention: to remind you that you are appreciated, adored, and worth making an effort for.</p>
+    <p>Whenever life gets loud, I hope you remember that someone is always cheering for you. Keep being your wonderful self, okay?</p>
+    <div class="signature">With all my love, <span class="script">your person</span> ♡</div>
+  </article>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">A few reasons you're <span class="script">special</span></h2>
+  <p class="section-sub">I could make this list endless, but let's start here.</p>
+  <div class="grid">
+    <div class="glass reason"><div class="emoji">🌷</div><h3>Your smile</h3><p>It has a ridiculous talent for making my day better.</p></div>
+    <div class="glass reason"><div class="emoji">✨</div><h3>Your little ways</h3><p>The tiny things you do are often the things I remember most.</p></div>
+    <div class="glass reason"><div class="emoji">🫶</div><h3>Your heart</h3><p>The way you care makes the world feel softer.</p></div>
+    <div class="glass reason"><div class="emoji">🌙</div><h3>Your presence</h3><p>Even a quiet moment feels good when you're around.</p></div>
+    <div class="glass reason"><div class="emoji">😂</div><h3>Your laugh</h3><p>One of my favourite sounds. No competition.</p></div>
+    <div class="glass reason"><div class="emoji">💗</div><h3>Just you</h3><p>No grand reason. Being you is already more than enough.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">The <span class="script">Bhumii</span> quiz</h2>
+  <p class="section-sub">A very serious scientific test. (Not really.)</p>
+  <div class="glass quiz">
+    <div class="eyebrow">QUESTION <span id="qnum">1</span> OF 3</div>
+    <h3 id="question">Who is the cutest person in this universe?</h3>
+    <div class="answers" id="answers">
+      <button onclick="answer(0)">Me, obviously</button><button onclick="answer(1)">Bhumii, no contest</button><button onclick="answer(2)">The moon</button>
+    </div>
+    <div class="quiz-result" id="quizResult">Choose wisely, madam. 😌</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">Open when you <span class="script">need it</span></h2>
+  <p class="section-sub">Little notes for different kinds of days. Tap one.</p>
+  <div class="open-grid">
+    <button class="open-card" onclick="openNote('miss')"><span>🥺</span><small>When you miss me</small></button>
+    <button class="open-card" onclick="openNote('sad')"><span>🌧️</span><small>When you're sad</small></button>
+    <button class="open-card" onclick="openNote('angry')"><span>😤</span><small>When you're annoyed</small></button>
+    <button class="open-card" onclick="openNote('smile')"><span>☀️</span><small>When you need a smile</small></button>
+  </div>
+  <div class="glass message-box" id="noteBox"><h3 id="noteTitle"></h3><p id="noteText"></p><button class="secondary" onclick="closeNote()">Keep this hug ♡</button></div>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">A garden that <span class="script">never fades</span></h2>
+  <p class="section-sub">Real flowers are lovely. These ones are always in bloom.</p>
+  <div class="glass garden">
+    <div><span class="flower">🌷</span><span class="flower">🌸</span><span class="flower">🌼</span><span class="flower">🌹</span><span class="flower">🌻</span></div>
+    <p>For the girl who deserves flowers on random Tuesdays, not just special dates.</p>
+    <button class="primary" onclick="bloom()">Grow me a little more love 🌱</button>
+    <div id="bloomMessage" style="margin-top:18px;color:#ffc1dc"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">Our little <span class="script">gallery</span></h2>
+  <p class="section-sub">Add your favourite photos here. They stay in this browser on this device.</p>
+  <div style="text-align:center"><label class="upload">＋ Add our photos<input type="file" id="photoInput" accept="image/*" multiple></label></div>
+  <div class="photos" id="photos"><div class="empty-photo">Your favourite memory goes here ♡</div><div class="empty-photo">Add a photo together ♡</div><div class="empty-photo">One more beautiful moment ♡</div></div>
+</section>
+
+<footer class="wrap">
+  <div class="big-heart">♥</div>
+  <p>Made with love, especially for Bhumii.</p>
+  <div style="font-size:12px;letter-spacing:.12em;color:#c99ab7">YOU ARE SOMEONE'S FAVOURITE NOTIFICATION ♡</div>
+</footer>
+</main>
+
+<div class="modal" id="modal"><div class="glass modal-inner"><div class="big-heart">♡</div><h2>One last thing…</h2><p>Bhumii, you don't need to do anything special to be loved. Just being you is the whole point.</p><p class="script" style="font-size:1.3rem">P.S. This website is only the beginning. ♡</p><button class="close" onclick="document.getElementById('modal').classList.remove('show')">Close with a smile</button></div></div>
+<script>
+const starBox=document.getElementById('stars');for(let i=0;i<95;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.opacity=.2+Math.random()*.7;starBox.appendChild(s)}
+function heart(){let h=document.createElement('span');h.className='float-heart';h.textContent=['♡','♥','✦'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*22)+'px';h.style.animationDuration=(7+Math.random()*8)+'s';document.getElementById('hearts').appendChild(h);setTimeout(()=>h.remove(),16000)}setInterval(heart,850);
+const questions=[
+{q:'Who is the cutest person in this universe?',a:['Me, obviously','Bhumii, no contest','The moon'],good:1,yes:'Correct answer. The jury (me) agrees. 💗',no:'Nice try, but we both know it's Bhumii. 😌'},
+{q:'What is the best kind of day?',a:['A day with extra sleep','A day with good food','A day with you in it'],good:2,yes:'Exactly. You understood the assignment. 🫶',no:'All are good, but one is unbeatable. 😉'},
+{q:'What should you do after this quiz?',a:['Smile a little','Demand snacks','Accept one virtual hug'],good:0,yes:'That smile looks good on you. Keep it. 🌷',no:'You can do all three, actually. 😂'}
+];let qi=0;
+function renderQ(){let q=questions[qi];document.getElementById('qnum').textContent=qi+1;document.getElementById('question').textContent=q.q;document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button onclick="answer(${i})">${a}</button>`).join('');document.getElementById('quizResult').textContent='Choose wisely, madam. 😌'}
+function answer(i){let q=questions[qi];document.getElementById('quizResult').textContent=i===q.good?q.yes:q.no;setTimeout(()=>{if(qi<2){qi++;renderQ()}else{document.getElementById('question').textContent='You passed with flying colours, Bhumii!';document.getElementById('answers').innerHTML='<button onclick="document.getElementById(\\'modal\\').classList.add(\\'show\\')">Claim your prize ♡</button>';document.getElementById('quizResult').textContent='Prize: unlimited appreciation and one giant hug.'}},1300)}
+const notes={miss:['When you miss me 🥺','Imagine the biggest, warmest hug. I hope we get to see each other soon. Until then, remember that distance cannot make you any less important to me.'],sad:['When you're sad 🌧️','You don't have to pretend to be okay all the time. Take a breath, be gentle with yourself, and remember you are allowed to have hard days. I am cheering for you, always.'],angry:['When you're annoyed 😤','First: take a breath. Second: you are allowed to feel what you feel. Third: I am sending snacks and a very careful virtual hug (only when approved).'],smile:['A tiny reason to smile ☀️','Breaking news: a very lovely girl is reading this right now. Experts confirm she deserves compliments, kindness, good food and a ridiculously happy day.']}
+function openNote(k){document.getElementById('noteTitle').textContent=notes[k][0];document.getElementById('noteText').textContent=notes[k][1];document.getElementById('noteBox').classList.add('show');document.getElementById('noteBox').scrollIntoView({behavior:'smooth',block:'center'})}function closeNote(){document.getElementById('noteBox').classList.remove('show')}
+let blooms=0;function bloom(){blooms++;document.getElementById('bloomMessage').textContent=['One flower for your smile. 🌷','Another for your kind heart. 🌸','And a whole garden because one flower is not enough. 💐','Okay, the garden is officially overflowing with love. 💗'][Math.min(blooms-1,3)]}
+document.getElementById('photoInput').addEventListener('change',e=>{let files=[...e.target.files].slice(0,9);let box=document.getElementById('photos');box.innerHTML='';files.forEach(f=>{let img=document.createElement('img');img.alt='A favourite memory';img.src=URL.createObjectURL(f);box.appendChild(img)})});
+</script>
+</body></html>
