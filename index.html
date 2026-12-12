@@ -1,101 +1,175 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riya's Little Love Universe 🧸</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For My Bebu 💗</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;color:#fff1f7;text-align:center;
+ margin:0;min-height:100vh;color:#fff0f7;text-align:center;
  font-family:Georgia,serif;
- background:linear-gradient(140deg,#270d38,#67264f,#301344);
- min-height:100vh;overflow-x:hidden
+ background:linear-gradient(145deg,#210d35,#64284e,#30143e);
+ overflow-x:hidden
 }
-header{padding:65px 18px 35px}
-h1{font-size:clamp(2.2rem,8vw,4rem);color:#ffb8d7;margin:10px}
-.script{font-style:italic;color:#ffd7e8}
-p{line-height:1.7}
+header{padding:65px 18px 40px}
+h1{font-size:clamp(40px,9vw,66px);color:#ffb7d7;text-shadow:0 0 24px #ff78b5}
+h2{color:#ffc5df}
+p{line-height:1.8}
 section{
- max-width:720px;margin:22px auto;padding:25px 20px;
- width:92%;border:1px solid #ffffff30;border-radius:25px;
- background:#ffffff12;backdrop-filter:blur(9px);
- box-shadow:0 10px 35px #16051d55
+ width:92%;max-width:760px;margin:28px auto;padding:28px 20px;
+ border:1px solid #ffffff35;border-radius:26px;
+ background:#ffffff12;backdrop-filter:blur(10px);
+ box-shadow:0 12px 40px #12051d55
 }
-.teddy{font-size:65px;animation:bob 3s infinite ease-in-out}
-@keyframes bob{50%{transform:translateY(-13px) rotate(5deg)}}
-.heart{
- position:fixed;bottom:-40px;z-index:-1;
- animation:floatUp linear infinite;pointer-events:none
-}
-@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
 button{
- border:0;border-radius:30px;padding:14px 22px;margin:8px;
- background:#ff9fc8;color:#45132f;font-size:16px;
- font-weight:bold;cursor:pointer
+ border:0;border-radius:30px;padding:13px 23px;margin:8px;
+ background:#ffa6ce;color:#42142f;font-weight:bold;font-size:16px;cursor:pointer
 }
-button:disabled{opacity:.45}
+button:disabled{opacity:.4;cursor:not-allowed}
+.hero{font-size:76px;animation:bob 3s infinite}
+@keyframes bob{50%{transform:translateY(-13px) rotate(5deg)}}
+.big{font-size:48px}
+.card{padding:18px;margin:12px 0;border-radius:19px;background:#ffffff16;border:1px solid #ffffff35}
+.letter{
+ display:none;text-align:left;background:#fff0f6;color:#672747;
+ border-radius:20px;padding:25px;line-height:1.9;white-space:pre-line
+}
+.letter.show{display:block;animation:appear 1s}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 .option{
- display:block;width:100%;margin:10px 0;
- background:#ffffff18;color:white;border:1px solid #ffffff50;
- text-align:left
+ display:block;width:100%;text-align:left;background:#ffffff18;
+ color:white;border:1px solid #ffffff50
 }
-.option.selected{background:#e85e9c;border-color:#ffd0e4}
-input[type=checkbox]{accent-color:#ff9fc8}
-.small{font-size:13px;color:#f8cfe0}
-#dashboard{display:none}
-.answer{padding:13px;text-align:left;border-bottom:1px solid #ffffff30}
-input[type=email]{padding:12px;border-radius:12px;border:0;width:90%;max-width:330px}
+.option.selected{background:#d94e91}
+.flower{display:inline-block;font-size:38px;margin:10px;animation:sway 2s infinite alternate}
+@keyframes sway{to{transform:rotate(15deg) translateY(-6px)}}
+.heart{position:fixed;bottom:-50px;pointer-events:none;z-index:-1;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.small{font-size:13px;color:#f6cde0}
+.answer{text-align:left;padding:14px;border-bottom:1px solid #ffffff30}
+#results{overflow-wrap:anywhere}
+input[type=checkbox]{accent-color:#ff83b7}
+footer{padding:35px}
 </style>
 </head>
 <body>
 
 <header>
-<div class="teddy">🧸</div>
-<h1>Riya's Little Love Universe</h1>
-<p class="script">A tiny universe made with a whole lot of love 💗</p>
-<p>Hey Riya! Ready for some cute questions? 🌷</p>
+ <div class="hero">🧸💗</div>
+ <h1>For My Bebu</h1>
+ <p style="font-size:20px">A little universe made only for you, Riya 🌷</p>
+ <p>One girl. A million reasons to smile. And one heart that adores her. ❤️</p>
+ <button onclick="document.getElementById('letterSection').scrollIntoView({behavior:'smooth'})">Enter my little universe ✨</button>
 </header>
 
+<section id="letterSection">
+ <div class="big">💌</div>
+ <h2>A little letter for you</h2>
+ <p>There's something waiting inside this envelope, Bebu.</p>
+ <button onclick="document.getElementById('loveLetter').classList.toggle('show')">Open your letter 💗</button>
+ <div class="letter" id="loveLetter">
+My dearest Bebu,
+
+I don't think you realise how special you are to me.
+
+Your eyes are something I could look into a thousand times and never get tired of. Your lips and that beautiful smile make my day, and your cute cheeks are honestly impossible not to adore.
+
+I don't just love how you look. I love the happiness I feel whenever I think about you. You have your own little place in my heart, and nobody could ever take it.
+
+If I could make one wish, it would be to see you smile again and again.
+
+You're my favourite person, my prettiest distraction, and my sweetest Bebu. ❤️
+
+Forever sending you hugs, kisses and lots of love.
+
+Yours, always. 💋
+ </div>
+</section>
+
 <section>
-<h2>Welcome, beautiful 💕</h2>
-<p>There are little surprises, silly questions and lots of love waiting for you here.</p>
-<div style="font-size:35px">🌸 💗 🧸 💗 🌸</div>
+ <h2>Three things I adore about you 🥹</h2>
+ <div class="card">
+  <div class="big">👀</div>
+  <h3>Your beautiful eyes</h3>
+  <p>I could get lost in your eyes a thousand times and still never get tired of looking at you.</p>
+ </div>
+ <div class="card">
+  <div class="big">💋</div>
+  <h3>Your lovely lips</h3>
+  <p>That beautiful smile of yours is something I wish I could see every single day.</p>
+ </div>
+ <div class="card">
+  <div class="big">🥰</div>
+  <h3>Your cute cheeks</h3>
+  <p>They're so adorable that they make me smile every time I see you.</p>
+ </div>
+</section>
+
+<section>
+ <h2>Our little magical garden 🌷</h2>
+ <p>Every flower is a little reminder that you make my world more beautiful.</p>
+ <div>
+  <span class="flower">🌷</span><span class="flower">🌸</span>
+  <span class="flower">🌹</span><span class="flower">🌻</span>
+  <span class="flower">🌺</span><span class="flower">🌼</span>
+ </div>
+ <p>Just like these flowers, I hope your smile keeps blooming. 💗</p>
+ <button onclick="gardenSurprise()">Make a wish ✨</button>
+ <p id="gardenMessage"></p>
+</section>
+
+<section>
+ <h2>Open when you miss me 💌</h2>
+ <p>Choose a little message, Bebu.</p>
+ <button onclick="showMessage(0)">When you miss me 🥺</button>
+ <button onclick="showMessage(1)">When you're sad 💗</button>
+ <button onclick="showMessage(2)">When you need a smile 🌸</button>
+ <div class="card" id="surpriseMessage">Your surprise message is waiting here. 💕</div>
+</section>
+
+<section>
+ <h2>Our memory corner 📸</h2>
+ <div class="big">🧸💞🌙</div>
+ <p>Every little moment with you is a memory worth keeping.</p>
+ <p>One day, I hope this little corner will be filled with all our favourite pictures and memories.</p>
+ <p class="small">Photo gallery coming soon — add your favourite pictures when you're ready.</p>
 </section>
 
 <section id="quiz">
-<h2>Our little love quiz 😘</h2>
-<p id="progress">Question 1 of 8</p>
-<h3 id="question"></h3>
-<div id="options"></div>
-<button id="next" onclick="nextQuestion()" disabled>Next 💗</button>
+ <h2>A little quiz for my Bebu 😘</h2>
+ <p id="progress">Question 1 of 5</p>
+ <h3 id="question"></h3>
+ <div id="options"></div>
+ <button id="next" disabled>Next 💗</button>
 </section>
 
 <section id="finish" style="display:none">
-<div class="teddy">🧸💌</div>
-<h2>You did it, Riya!</h2>
-<p>Your answers will be shared with the person who made this page when you submit them below.</p>
-<label style="display:block;margin:20px">
-<input type="checkbox" id="consent">
-I understand and agree to share my quiz answers.
-</label>
-<button id="submit" onclick="submitAnswers()" disabled>Submit my answers 💗</button>
-<p id="submitStatus" aria-live="polite"></p>
+ <div class="big">🧸💌</div>
+ <h2>You did it, Bebu!</h2>
+ <p>Your answers will be shared with the person who made this page when you submit them.</p>
+ <label>
+  <input type="checkbox" id="consent">
+  I understand and agree to share my quiz answers.
+ </label>
+ <br>
+ <button id="submit" disabled>Submit my answers 💗</button>
+ <p id="submitStatus" aria-live="polite"></p>
 </section>
 
 <section>
-<h2>🔐 Private love dashboard</h2>
-<p class="small">Only the project owner's verified Google account can view submitted answers.</p>
-<button onclick="ownerLogin()">Owner sign in with Google</button>
-<button onclick="ownerLogout()">Sign out</button>
-<p id="ownerStatus">Dashboard locked 🔒</p>
-<div id="results"></div>
+ <h2>🔐 Private owner dashboard</h2>
+ <p class="small">Only the owner's verified Google account can view submitted answers.</p>
+ <button id="login">Owner sign in with Google</button>
+ <button id="logout">Sign out</button>
+ <p id="ownerStatus">Dashboard locked 🔒</p>
+ <div id="results"></div>
 </section>
 
-<footer style="padding:30px">
-<p>Made with endless hearts for Riya 💗</p>
-<p>🧸 🌷 💕 🌷 🧸</p>
+<footer>
+ <div class="hero">🧸💗</div>
+ <h2>Made with love, for Bebu</h2>
+ <p>You're my favourite little universe. ❤️</p>
 </footer>
 
 <script type="module">
@@ -110,7 +184,7 @@ import {
  getDocs,query,orderBy
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-const config={
+const firebaseConfig={
  apiKey:"AIzaSyBhSrdl-kVpxYUgaxNgFmGyuXDEPNdCI2c",
  authDomain:"riya-love-universe-2026.firebaseapp.com",
  projectId:"riya-love-universe-2026",
@@ -119,62 +193,68 @@ const config={
  appId:"1:519078926539:web:7b8fcfe9f32190586ba34e"
 };
 
-const app=initializeApp(config);
+const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
 
-// Separate authentication instances keep Riya's anonymous session
-// separate from the owner's Google dashboard session.
+// Separate Firebase Auth instance for the owner's dashboard
+const ownerApp=initializeApp(firebaseConfig,"ownerApp");
 const visitorAuth=getAuth(app);
-const ownerApp=initializeApp(config,"ownerDashboard");
 const ownerAuth=getAuth(ownerApp);
 const provider=new GoogleAuthProvider();
 
 const questions=[
- {q:"What's your favourite kind of love? 💗",a:["Cute and cuddly 🧸","Crazy and adventurous 🌈","Quiet and forever 🌷"]},
- {q:"If we had a whole day together?",a:["Cuddles and movies 🍿","A cute little date 🌹","An adventure together ✨"]},
- {q:"Choose your perfect surprise!",a:["A teddy bear 🧸","A handwritten love letter 💌","A sky full of stars 🌌"]},
- {q:"What's the cutest nickname?",a:["Princess 👑","Cutie pie 🍰","My sunshine ☀️"]},
- {q:"Pick our dream evening!",a:["Moonlight walk 🌙","Rain and hot chocolate ☕","Stargazing together ✨"]},
- {q:"How many hugs are enough?",a:["One thousand 🫂","Infinite ♾️","Never enough 💗"]},
- {q:"What makes you smile the most?",a:["Sweet messages 💌","Unexpected surprises 🎁","Being remembered 🌸"]},
- {q:"One last question… are you adorable?",a:["Obviously 😌","Maybe a little 🙈","The most! 💅"]}
+ {q:"What do you think I find most beautiful about you? 💗",
+  a:["My eyes 👀","My smile 😊","Everything about me 🙈"]},
+ {q:"What is your favourite kind of romantic moment? 🌹",
+  a:["A long hug 🫂","A sweet kiss 💋","A quiet moment together 🌙"]},
+ {q:"If we had a whole day together, what would we do? 🧸",
+  a:["Cuddles and movies 🍿","A cute date 🌷","An adventure together ✨"]},
+ {q:"What makes you feel most loved? 💌",
+  a:["Sweet messages 💗","Little surprises 🎁","Time and attention 🥰"]},
+ {q:"How much do you know about how special you are to me? ❤️",
+  a:["A little 🙈","A whole lot 🥹","More than words can say 💞"]}
 ];
 
 let current=0;
-let answers=Array(questions.length).fill(null);
+const answers=Array(5).fill(null);
 let visitorReady=false;
 
 const questionEl=document.getElementById("question");
 const optionsEl=document.getElementById("options");
 const nextBtn=document.getElementById("next");
 
-function render(){
+function renderQuestion(){
  const item=questions[current];
  document.getElementById("progress").textContent=
- "Question "+(current+1)+" of "+questions.length;
+ "Question "+(current+1)+" of 5";
  questionEl.textContent=item.q;
- optionsEl.innerHTML="";
- item.a.forEach((answer,index)=>{
+ optionsEl.replaceChildren();
+
+ item.a.forEach(answer=>{
   const b=document.createElement("button");
   b.className="option"+(answers[current]===answer?" selected":"");
   b.textContent=answer;
   b.onclick=()=>{
    answers[current]=answer;
-   render();
+   renderQuestion();
   };
   optionsEl.appendChild(b);
  });
  nextBtn.disabled=!answers[current];
- nextBtn.textContent=current===questions.length-1?"Finish 💌":"Next 💗";
+ nextBtn.textContent=current===4?"Finish 💌":"Next 💗";
 }
-render();
 
-window.nextQuestion=()=>{
+renderQuestion();
+
+nextBtn.onclick=()=>{
  if(!answers[current])return;
- if(current<questions.length-1){current++;render();}
- else{
+ if(current<4){
+  current++;
+  renderQuestion();
+ }else{
   document.getElementById("quiz").style.display="none";
   document.getElementById("finish").style.display="block";
+  document.getElementById("finish").scrollIntoView({behavior:"smooth"});
  }
 };
 
@@ -184,13 +264,13 @@ consent.onchange=()=>submit.disabled=!consent.checked;
 
 signInAnonymously(visitorAuth)
 .then(()=>{visitorReady=true;})
-.catch(e=>{
+.catch(error=>{
+ console.error(error);
  document.getElementById("submitStatus").textContent=
  "Connection problem. Please refresh and try again.";
- console.error(e);
 });
 
-window.submitAnswers=async()=>{
+submit.onclick=async()=>{
  const status=document.getElementById("submitStatus");
  if(!consent.checked)return;
  if(answers.some(a=>!a)){
@@ -211,17 +291,17 @@ window.submitAnswers=async()=>{
    consent:true,
    submittedAt:serverTimestamp()
   });
-  status.textContent="Your answers were submitted! Thank you, Riya. 💗";
+  status.textContent="Your answers have been submitted! Thank you, Bebu. 💗";
   consent.disabled=true;
   submit.textContent="Submitted ✓";
- }catch(e){
-  console.error(e);
-  status.textContent="Couldn't submit. Please try again. ("+e.code+")";
+ }catch(error){
+  console.error(error);
+  status.textContent="Submission failed: "+error.code;
   submit.disabled=false;
  }
 };
 
-window.ownerLogin=async()=>{
+document.getElementById("login").onclick=async()=>{
  const status=document.getElementById("ownerStatus");
  status.textContent="Opening Google sign-in…";
  try{
@@ -229,26 +309,26 @@ window.ownerLogin=async()=>{
   if(result.user.email?.toLowerCase()!=="chiraledits@gmail.com"||
      !result.user.emailVerified){
    await signOut(ownerAuth);
-   status.textContent="This Google account is not the authorized owner.";
+   status.textContent="This Google account is not authorized.";
    return;
   }
   status.textContent="Signed in. Loading answers…";
   await loadResults();
- }catch(e){
-  console.error(e);
-  status.textContent="Sign-in failed: "+e.code;
+ }catch(error){
+  console.error(error);
+  status.textContent="Sign-in error: "+error.code;
  }
 };
 
-window.ownerLogout=async()=>{
+document.getElementById("logout").onclick=async()=>{
  await signOut(ownerAuth);
- document.getElementById("results").innerHTML="";
+ document.getElementById("results").replaceChildren();
  document.getElementById("ownerStatus").textContent="Dashboard locked 🔒";
 };
 
 async function loadResults(){
  const box=document.getElementById("results");
- box.innerHTML="";
+ box.replaceChildren();
  try{
   const q=query(collection(db,"quizSubmissions"),orderBy("submittedAt","desc"));
   const snapshot=await getDocs(q);
@@ -258,14 +338,15 @@ async function loadResults(){
   }
   document.getElementById("ownerStatus").textContent=
    snapshot.size+" submission(s) found 💗";
+
   snapshot.forEach(record=>{
    const data=record.data();
    const card=document.createElement("div");
    card.className="answer";
-   const date=data.submittedAt?.toDate
-    ?data.submittedAt.toDate().toLocaleString():"Time pending";
    const heading=document.createElement("h3");
-   heading.textContent="Riya's answers · "+date;
+   const date=data.submittedAt?.toDate?
+    data.submittedAt.toDate().toLocaleString():"Time pending";
+   heading.textContent="Quiz submission · "+date;
    card.appendChild(heading);
    (data.answers||[]).forEach(item=>{
     const p=document.createElement("p");
@@ -274,23 +355,37 @@ async function loadResults(){
    });
    box.appendChild(card);
   });
- }catch(e){
-  console.error(e);
+ }catch(error){
+  console.error(error);
   document.getElementById("ownerStatus").textContent=
-   "Unable to load answers: "+e.code;
+   "Unable to load answers: "+error.code;
  }
 }
+
+window.showMessage=(n)=>{
+ const messages=[
+  "Bebu, even when we're apart, you're always close to my heart. Imagine me giving you the biggest hug right now. 🫂❤️",
+  "My sweet Bebu, take a deep breath. You are precious, you matter, and you deserve all the happiness in the world. 💗",
+  "Hey cutie! Here's your reminder that someone thinks you're adorable and is probably smiling just thinking about you. 🥹💕"
+ ];
+ document.getElementById("surpriseMessage").textContent=messages[n];
+};
+
+window.gardenSurprise=()=>{
+ document.getElementById("gardenMessage").textContent=
+ "Your wish deserves a thousand flowers, Bebu. 🌸 May it come true! 💗";
+};
 </script>
 
 <script>
-for(let i=0;i<22;i++){
+for(let i=0;i<24;i++){
  const h=document.createElement("div");
  h.className="heart";
- h.textContent=["💗","💕","💖","✨"][i%4];
+ h.textContent=["💗","💕","💖","✨","🌸"][i%5];
  h.style.left=Math.random()*100+"%";
- h.style.animationDuration=(7+Math.random()*9)+"s";
+ h.style.animationDuration=(8+Math.random()*9)+"s";
  h.style.animationDelay=(-Math.random()*12)+"s";
- h.style.fontSize=(15+Math.random()*20)+"px";
+ h.style.fontSize=(16+Math.random()*20)+"px";
  document.body.appendChild(h);
 }
 </script>
