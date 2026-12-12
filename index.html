@@ -1,8 +1,13 @@
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#30143e">
 <title>For My Bebu 💗</title>
 <style>
 *{box-sizing:border-box}
@@ -27,6 +32,7 @@ button{
  background:#ffa6ce;color:#42142f;font-weight:bold;font-size:16px;cursor:pointer
 }
 button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .hero{font-size:76px;animation:bob 3s infinite}
 @keyframes bob{50%{transform:translateY(-13px) rotate(5deg)}}
 .big{font-size:48px}
@@ -51,6 +57,10 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #results{overflow-wrap:anywhere}
 input[type=checkbox]{accent-color:#ff83b7}
 footer{padding:35px}
+#ownerStatus,#submitStatus{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
 </style>
 </head>
 <body>
@@ -116,7 +126,7 @@ Yours, always. 💋
  </div>
  <p>Just like these flowers, I hope your smile keeps blooming. 💗</p>
  <button onclick="gardenSurprise()">Make a wish ✨</button>
- <p id="gardenMessage"></p>
+ <p id="gardenMessage" aria-live="polite"></p>
 </section>
 
 <section>
@@ -125,7 +135,7 @@ Yours, always. 💋
  <button onclick="showMessage(0)">When you miss me 🥺</button>
  <button onclick="showMessage(1)">When you're sad 💗</button>
  <button onclick="showMessage(2)">When you need a smile 🌸</button>
- <div class="card" id="surpriseMessage">Your surprise message is waiting here. 💕</div>
+ <div class="card" id="surpriseMessage" aria-live="polite">Your surprise message is waiting here. 💕</div>
 </section>
 
 <section>
@@ -162,7 +172,7 @@ Yours, always. 💋
  <p class="small">Only the owner's verified Google account can view submitted answers.</p>
  <button id="login">Owner sign in with Google</button>
  <button id="logout">Sign out</button>
- <p id="ownerStatus">Dashboard locked 🔒</p>
+ <p id="ownerStatus" aria-live="polite">Dashboard locked 🔒</p>
  <div id="results"></div>
 </section>
 
@@ -193,14 +203,20 @@ const firebaseConfig={
  appId:"1:519078926539:web:7b8fcfe9f32190586ba34e"
 };
 
+// Visitor Firebase app
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
-
-// Separate Firebase Auth instance for the owner's dashboard
-const ownerApp=initializeApp(firebaseConfig,"ownerApp");
 const visitorAuth=getAuth(app);
+
+// Separate owner Firebase app
+const ownerApp=initializeApp(firebaseConfig,"ownerApp");
 const ownerAuth=getAuth(ownerApp);
+
+// IMPORTANT FIX: ownerDb belongs to ownerApp
+const ownerDb=getFirestore(ownerApp);
+
 const provider=new GoogleAuthProvider();
+provider.setCustomParameters({prompt:"select_account"});
 
 const questions=[
  {q:"What do you think I find most beautiful about you? 💗",
@@ -233,7 +249,9 @@ function renderQuestion(){
  item.a.forEach(answer=>{
   const b=document.createElement("button");
   b.className="option"+(answers[current]===answer?" selected":"");
+  b.type="button";
   b.textContent=answer;
+  b.setAttribute("aria-pressed",answers[current]===answer?"true":"false");
   b.onclick=()=>{
    answers[current]=answer;
    renderQuestion();
@@ -265,7 +283,7 @@ consent.onchange=()=>submit.disabled=!consent.checked;
 signInAnonymously(visitorAuth)
 .then(()=>{visitorReady=true;})
 .catch(error=>{
- console.error(error);
+ console.error("Visitor sign-in failed:",error);
  document.getElementById("submitStatus").textContent=
  "Connection problem. Please refresh and try again.";
 });
@@ -295,47 +313,73 @@ submit.onclick=async()=>{
   consent.disabled=true;
   submit.textContent="Submitted ✓";
  }catch(error){
-  console.error(error);
-  status.textContent="Submission failed: "+error.code;
+  console.error("Quiz submission failed:",error);
+  status.textContent="Submission failed: "+(error.code||"unknown error");
   submit.disabled=false;
  }
 };
 
 document.getElementById("login").onclick=async()=>{
  const status=document.getElementById("ownerStatus");
+ const loginButton=document.getElementById("login");
+ loginButton.disabled=true;
  status.textContent="Opening Google sign-in…";
  try{
   const result=await signInWithPopup(ownerAuth,provider);
-  if(result.user.email?.toLowerCase()!=="chiraledits@gmail.com"||
-     !result.user.emailVerified){
+  const email=(result.user.email||"").toLowerCase();
+
+  if(email!=="chiraledits@gmail.com"||!result.user.emailVerified){
    await signOut(ownerAuth);
-   status.textContent="This Google account is not authorized.";
+   status.textContent="This Google account is not authorized. Please use the owner's verified Gmail.";
    return;
   }
+
   status.textContent="Signed in. Loading answers…";
   await loadResults();
  }catch(error){
-  console.error(error);
-  status.textContent="Sign-in error: "+error.code;
+  console.error("Owner sign-in failed:",error);
+  status.textContent="Sign-in error: "+(error.code||"unknown error");
+ }finally{
+  loginButton.disabled=false;
  }
 };
 
 document.getElementById("logout").onclick=async()=>{
- await signOut(ownerAuth);
- document.getElementById("results").replaceChildren();
- document.getElementById("ownerStatus").textContent="Dashboard locked 🔒";
+ try{
+  await signOut(ownerAuth);
+  document.getElementById("results").replaceChildren();
+  document.getElementById("ownerStatus").textContent="Dashboard locked 🔒";
+ }catch(error){
+  console.error("Owner sign-out failed:",error);
+  document.getElementById("ownerStatus").textContent=
+   "Sign-out error: "+(error.code||"unknown error");
+ }
 };
 
 async function loadResults(){
  const box=document.getElementById("results");
  box.replaceChildren();
+
+ const user=ownerAuth.currentUser;
+ if(!user||user.email?.toLowerCase()!=="chiraledits@gmail.com"||!user.emailVerified){
+  document.getElementById("ownerStatus").textContent="Dashboard locked 🔒";
+  return;
+ }
+
  try{
-  const q=query(collection(db,"quizSubmissions"),orderBy("submittedAt","desc"));
-  const snapshot=await getDocs(q);
+  // FIX: read using ownerDb, not visitor db.
+  const submissionsQuery=query(
+   collection(ownerDb,"quizSubmissions"),
+   orderBy("submittedAt","desc")
+  );
+
+  const snapshot=await getDocs(submissionsQuery);
+
   if(snapshot.empty){
    document.getElementById("ownerStatus").textContent="No answers yet 💗";
    return;
   }
+
   document.getElementById("ownerStatus").textContent=
    snapshot.size+" submission(s) found 💗";
 
@@ -343,22 +387,25 @@ async function loadResults(){
    const data=record.data();
    const card=document.createElement("div");
    card.className="answer";
+
    const heading=document.createElement("h3");
    const date=data.submittedAt?.toDate?
     data.submittedAt.toDate().toLocaleString():"Time pending";
    heading.textContent="Quiz submission · "+date;
    card.appendChild(heading);
+
    (data.answers||[]).forEach(item=>{
     const p=document.createElement("p");
     p.textContent=item.number+". "+item.question+" — "+item.answer;
     card.appendChild(p);
    });
+
    box.appendChild(card);
   });
  }catch(error){
-  console.error(error);
+  console.error("Could not load submissions:",error);
   document.getElementById("ownerStatus").textContent=
-   "Unable to load answers: "+error.code;
+   "Unable to load answers: "+(error.code||"unknown error");
  }
 }
 
@@ -368,7 +415,8 @@ window.showMessage=(n)=>{
   "My sweet Bebu, take a deep breath. You are precious, you matter, and you deserve all the happiness in the world. 💗",
   "Hey cutie! Here's your reminder that someone thinks you're adorable and is probably smiling just thinking about you. 🥹💕"
  ];
- document.getElementById("surpriseMessage").textContent=messages[n];
+ document.getElementById("surpriseMessage").textContent=
+ messages[n]||"Sending you lots of love, Bebu. 💗";
 };
 
 window.gardenSurprise=()=>{
@@ -391,3 +439,7 @@ for(let i=0;i<24;i++){
 </script>
 </body>
 </html>
+
+ 
+ 
+    
